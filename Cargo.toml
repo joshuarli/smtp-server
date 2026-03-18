@@ -1,0 +1,21 @@
+[package]
+name = "smtp-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[profile.dev]
+debug = "line-tables-only"
+split-debuginfo = "unpacked"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
